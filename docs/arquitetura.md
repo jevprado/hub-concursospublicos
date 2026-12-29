@@ -24,7 +24,7 @@ flowchart LR
 | Parte | Escolha | Motivo |
 |---|---|---|
 | Aplicação | Next.js (App Router) com TypeScript | Interface e servidor no mesmo projeto |
-| Interface | Tailwind CSS e shadcn/ui | Componentes prontos e adaptáveis ao celular |
+| Interface | Tailwind CSS e ícones Lucide | Componentes próprios, conforme os protótipos aprovados |
 | Banco, login e arquivos | Supabase | Definido; reúne os três |
 | Hospedagem | Vercel | Publicação direta a partir do GitHub |
 | Extração | API do Claude | Lê texto e imagem de cada página, inclusive PDF digitalizado |
@@ -127,6 +127,8 @@ Decisões:
 - **Área e disciplina são níveis diferentes.** Nos dois editais, itens e nota mínima são definidos por área (básicos, específicos), não por disciplina.
 - **Um evento pode valer para vários cargos** e ter um público, como quem pediu isenção ou concorre às vagas PcD. Isso permite esconder prazos que não se aplicam a você.
 - **Período pode ter dias avulsos**, como "20, 21, 24, 25 e 26/05".
+- **Cor e ícone ficam no concurso**, para identificá-lo da mesma forma em todas as telas.
+- **Lembrete é um arquivo de calendário (.ics)** gerado na hora, com aviso na véspera e no último dia. Se a data mudar no hub, é preciso baixar de novo; o calendário atualiza o mesmo evento.
 - **Data e horário são separados**, pois muitos prazos do edital não informam hora.
 - **Dados extraídos guardam documento, página e trecho.** Itens manuais deixam esses campos vazios.
 - **Progresso e "vencido" são calculados**, não gravados.
