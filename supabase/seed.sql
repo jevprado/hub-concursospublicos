@@ -1,0 +1,1 @@
+-- Dados fictícios para desenvolvimento. Ainda não há tabelas.
