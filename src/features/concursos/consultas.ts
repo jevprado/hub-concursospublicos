@@ -19,7 +19,7 @@ function conferir<R extends { data: unknown; error: { message: string } | null }
 
 export async function listarConcursos(arquivados: boolean) {
   const supabase = await preparar();
-  const consulta = supabase.from("concursos").select("id, orgao, descricao, situacao, cargos(nome, de_interesse)").order("criado_em", { ascending: false });
+  const consulta = supabase.from("concursos").select("id, orgao, descricao, situacao, cor, icone, cargos(nome, de_interesse), disciplinas(topicos(status))").order("criado_em", { ascending: false });
   return conferir(await (arquivados ? consulta.not("arquivado_em", "is", null) : consulta.is("arquivado_em", null)));
 }
 
@@ -76,12 +76,25 @@ export async function listarEstudos() {
   return conferir(
     await supabase
       .from("concursos")
-      .select("id, orgao, cargos(nome, de_interesse), disciplinas(id, nome, grupo, topicos(status))")
+      .select("id, orgao, cor, icone, cargos(nome, de_interesse), disciplinas(id, nome, grupo, topicos(status))")
       .is("arquivado_em", null)
       .neq("situacao", "descartado")
       .order("criado_em")
       .order("criado_em", { referencedTable: "disciplinas" }),
   );
+}
+
+/** Quantos concursos já foram criados. Serve para sugerir uma cor ainda não usada. */
+export async function contarConcursos() {
+  const supabase = await preparar();
+  const { count, error } = await supabase.from("concursos").select("id", { count: "exact", head: true });
+  if (error) throw new Error(`Falha ao ler os dados: ${error.message}`);
+  return count ?? 0;
+}
+
+export async function buscarPrazo(id: string) {
+  const supabase = await preparar(id);
+  return conferir(await supabase.from("eventos").select("*, concursos(orgao)").eq("id", id).maybeSingle());
 }
 
 export async function listarTopicos(materia: string) {
@@ -98,7 +111,7 @@ export async function listarPrazos() {
   const eventos = conferir(
     await supabase
       .from("eventos")
-      .select("*, evento_cargos(cargos(de_interesse)), concursos!inner(id, orgao, fuso, situacao)")
+      .select("*, evento_cargos(cargos(de_interesse)), concursos!inner(id, orgao, fuso, situacao, cor, icone)")
       .is("concursos.arquivado_em", null)
       .neq("concursos.situacao", "descartado")
       .order("data_inicio")

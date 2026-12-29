@@ -2,11 +2,17 @@ import { AreaTexto, Campo, Formulario, Marcacao, Selecao } from "@/components/fo
 import { dinheiroCampo } from "@/lib/formato";
 import type { Tables } from "@/lib/supabase/tipos";
 import { salvarCargo, salvarConcurso, salvarData } from "./acoes";
-import { TIPOS_DE_DATA, opcoes } from "./opcoes";
+import { DesenhoDoIcone, classesDaCor } from "./identidade";
+import { CORES, ICONES, TIPOS_DE_DATA, chaves, opcoes } from "./opcoes";
 
 const duasColunas = "grid gap-5 sm:grid-cols-2";
 
-export function FormularioConcurso({ concurso }: { concurso?: Tables<"concursos"> }) {
+const classeOpcao =
+  "relative inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-linha bg-white px-3.5 text-[15px] font-medium hover:border-caneta has-checked:border-caneta has-checked:bg-selecao has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-caneta";
+
+/** `sugestao` é quantos concursos já existem: cada novo começa com uma cor diferente. */
+export function FormularioConcurso({ concurso, sugestao = 0 }: { concurso?: Tables<"concursos">; sugestao?: number }) {
+  const cor = concurso?.cor ?? chaves(CORES)[sugestao % chaves(CORES).length];
   const c = concurso;
   return (
     <Formulario acao={salvarConcurso.bind(null, c?.id ?? null)} enviar={c ? "Salvar" : "Criar concurso"} cancelar={c ? `/concursos/${c.id}` : "/concursos"}>
@@ -18,6 +24,30 @@ export function FormularioConcurso({ concurso }: { concurso?: Tables<"concursos"
       </div>
       <Campo nome="link" rotulo="Página oficial (opcional)" type="url" placeholder="https://" defaultValue={c?.link ?? ""} />
       <Campo nome="validade" rotulo="Validade (opcional)" placeholder="Ex.: 2 anos" maxLength={200} defaultValue={c?.validade ?? ""} />
+      <fieldset>
+        <legend className="mb-2 font-semibold">Ícone</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {opcoes(ICONES).map((o) => (
+            <label key={o.valor} className={classeOpcao}>
+              <input type="radio" name="icone" value={o.valor} defaultChecked={o.valor === (c?.icone ?? "geral")} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
+              <DesenhoDoIcone icone={o.valor} className="size-[18px]" />
+              {o.rotulo}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="mb-2 font-semibold">Cor</legend>
+        <div className="flex flex-wrap gap-2.5">
+          {opcoes(CORES).map((o) => (
+            <label key={o.valor} className={classeOpcao}>
+              <input type="radio" name="cor" value={o.valor} defaultChecked={o.valor === cor} className="absolute inset-0 cursor-pointer appearance-none outline-none" />
+              <span className={`size-4 rounded-full bg-current ${classesDaCor(o.valor).texto}`} />
+              {o.rotulo}
+            </label>
+          ))}
+        </div>
+      </fieldset>
     </Formulario>
   );
 }
@@ -74,6 +104,7 @@ export function FormularioData({ concurso, cargos, evento }: { concurso: string;
           ))}
         </fieldset>
       )}
+      <Marcacao name="dias_uteis" rotulo="Só em dias úteis" defaultChecked={e?.dias_uteis ?? false} />
       <Marcacao name="provavel" rotulo="Data provável, sujeita a mudança" defaultChecked={e?.provavel ?? true} />
     </Formulario>
   );

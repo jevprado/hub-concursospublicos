@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { lerDinheiro } from "@/lib/formato";
-import { SITUACOES, STATUS_DE_ESTUDO, TIPOS_DE_DATA, chaves } from "./opcoes";
+import { CORES, ICONES, SITUACOES, STATUS_DE_ESTUDO, TIPOS_DE_DATA, chaves } from "./opcoes";
 import { separarTopicos } from "./topicos";
 
 const obrigatorio = (mensagem: string, max = 200) =>
@@ -33,6 +33,8 @@ export const esquemaConcurso = z.object({
   numero_edital: opcional(),
   link: opcional(2000).refine((v) => v === null || /^https?:\/\/\S+$/i.test(v), "Comece o link com http:// ou https://."),
   validade: opcional(),
+  cor: z.enum(chaves(CORES), "Escolha uma cor."),
+  icone: z.enum(chaves(ICONES), "Escolha um ícone."),
 });
 
 export const esquemaSituacao = z.enum(chaves(SITUACOES));
@@ -61,6 +63,7 @@ export const esquemaData = z
     hora_abertura: horaOpcional,
     hora_encerramento: horaOpcional,
     provavel: marcado,
+    dias_uteis: marcado,
     publico: opcional(),
   })
   .superRefine((d, ctx) => {
