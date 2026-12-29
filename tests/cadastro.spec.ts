@@ -40,8 +40,11 @@ test("cria um concurso e aponta o erro sem apagar o que foi digitado", async () 
   await expect(texto("Comece o link com http:// ou https://.")).toBeVisible();
   await expect(campo("Órgão")).toHaveValue("SES-DF");
   await campo("Página oficial").fill("https://exemplo.test/ses");
+  await page.getByRole("radio", { name: "Saúde" }).check();
+  await page.getByRole("radio", { name: "Roxo" }).check();
   await clicar("Criar concurso");
-  await expect(titulo("SES-DF, Especialista em Saúde")).toBeVisible();
+  await expect(titulo("SES-DF")).toBeVisible();
+  await expect(texto("Especialista em Saúde")).toBeVisible();
   urlConcurso = page.url();
 });
 
@@ -100,6 +103,7 @@ test("cadastra datas em sequência e confere o período", async () => {
 test("Prazos mostra em ordem só o que vale para mim", async () => {
   await abrir("Prazos");
   await expect(titulo("Prazos")).toBeVisible();
+  await page.goto("/prazos?periodo=tudo");
   await expect(prazos()).toHaveText(["Pedido de isenção", "Prova do analista"]);
   await texto("Encerrados (1)").click();
   await expect(prazos()).toHaveText(["Pedido de isenção", "Prova do analista", "Impugnação antiga"]);
@@ -115,8 +119,8 @@ test("excluir um cargo não faz a data dele valer para todos", async () => {
   await clicar("Excluir cargo");
   await clicar("Excluir");
   await expect(page).toHaveURL(urlConcurso);
-  await expect(texto(/sem cargo: não aparece em Prazos/)).toBeVisible();
-  await abrir("Prazos");
+  await expect(texto(/Sem cargo: não aparece em Prazos/)).toBeVisible();
+  await page.goto("/prazos?periodo=tudo");
   await expect(prazos().filter({ hasText: "Pedido de isenção" })).toBeVisible();
   await expect(prazos().filter({ hasText: "Prova do analista" })).toHaveCount(0);
 });
@@ -160,8 +164,9 @@ test("situação, anotações, arquivamento e exclusão", async () => {
   await expect(page.getByRole("button", { name: "Desarquivar" })).toBeVisible();
   await abrir("Prazos");
   await expect(texto("Nenhum prazo ainda")).toBeVisible();
-  await page.goto("/concursos?ver=arquivados");
-  await abrir("SES-DF");
+  await abrir("Concursos");
+  await abrir("Arquivados (1)");
+  await abrir("Ver concurso");
   await clicar("Desarquivar");
   await expect(page.getByRole("button", { name: "Arquivar", exact: true })).toBeVisible();
 
