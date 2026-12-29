@@ -1,41 +1,72 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Visual aprovado no protótipo: caneta azul, marca-texto e folha de respostas. */
 @theme {
-  --color-tinta: #14213d;
-  --color-caneta: #1d3fa8;
-  --color-apagado: #4f5b75;
-  --color-linha: #cdd5e3;
-  --color-fundo: #eef1f6;
-  --color-destaque: #ffe45c;
+  --color-tinta: #13243f;
+  --color-apagado: #55657e;
+  --color-linha: #dfe5ef;
+  --color-contorno: #7c8aa0;
+  --color-fundo: #f5f7fb;
+  --color-caneta: #183f80;
+  --color-noite: #102b57;
+  --color-selecao: #e3edff;
+  --color-destaque: #fff0ce;
+  --color-destaque-forte: #ffdf86;
+  --color-destaque-texto: #7a4303;
   --color-erro: #a3201d;
+
+  /* Cores que identificam cada concurso: texto, etiqueta e fundo da caixa da prova. */
+  --color-azul: #183f80;
+  --color-azul-claro: #e3edff;
+  --color-azul-fundo: #eff5ff;
+  --color-roxo: #5d3fae;
+  --color-roxo-claro: #f0ebfc;
+  --color-roxo-fundo: #f6f3fd;
+  --color-verde: #17633f;
+  --color-verde-claro: #ddf3e6;
+  --color-verde-fundo: #eef9f2;
+  --color-laranja: #964009;
+  --color-laranja-claro: #ffe8d6;
+  --color-laranja-fundo: #fff4eb;
+  --color-rosa: #9c2459;
+  --color-rosa-claro: #fde6ef;
+  --color-rosa-fundo: #fef2f7;
+
+  /* Linha do tempo */
+  --color-marco-isencao: #f4bd62;
+  --color-marco-inscricao: #183f80;
+  --color-marco-prova: #6246ae;
 }
 
 @layer base {
   body {
     background: var(--color-fundo);
     color: var(--color-tinta);
+    /* A Inter fica larga em textos pequenos sem este ajuste. */
+    letter-spacing: -0.011em;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-tinta);
+    outline: 3px solid var(--color-caneta);
     outline-offset: 2px;
   }
-}
 
-/* Números e datas em destaque usam a largura estreita da Archivo. */
-@utility numero {
-  font-stretch: 75%;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-apagado);
+    opacity: 1;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @utility cartao {
   background: white;
   border: 1px solid var(--color-linha);
-  border-radius: 6px;
+  border-radius: 20px;
 }

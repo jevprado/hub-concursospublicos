@@ -78,10 +78,11 @@ test("valida datas, links e números", () => {
   expect(esquemaData.safeParse({ ...data, hora_encerramento: "09:00" }).success).toBe(true);
   expect(esquemaData.safeParse({ ...data, data_fim: "", hora_encerramento: "09:00" }).success).toBe(false);
 
-  const concurso = { orgao: "SES-DF", descricao: "", banca: "", numero_edital: "", link: "", validade: "" };
+  const concurso = { orgao: "SES-DF", descricao: "", banca: "", numero_edital: "", link: "", validade: "", cor: "roxo", icone: "saude" };
   expect(esquemaConcurso.parse(concurso).link).toBeNull();
   expect(esquemaConcurso.safeParse({ ...concurso, link: "javascript:alert(1)" }).success).toBe(false);
   expect(esquemaConcurso.safeParse({ ...concurso, orgao: "  " }).success).toBe(false);
+  expect(esquemaConcurso.safeParse({ ...concurso, cor: "preto" }).success).toBe(false);
 
   const cargo = { nome: "Analista", codigo: "", requisitos: "", vagas_imediatas: "1.017", cadastro_reserva: "", remuneracao: "4.191,37", jornada: "", lotacao: "", taxa: "" };
   expect(esquemaCargo.parse(cargo)).toMatchObject({ vagas_imediatas: 1017, cadastro_reserva: null, remuneracao: 4191.37, taxa: null });

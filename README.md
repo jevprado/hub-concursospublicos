@@ -5,7 +5,7 @@ Aplicação pessoal para guardar editais de concursos públicos, acompanhar praz
 - [Requisitos](docs/requisitos.md)
 - [Arquitetura](docs/arquitetura.md)
 
-**Situação:** já é possível cadastrar concursos, cargos, datas e matérias à mão, acompanhar os prazos no painel e na linha do tempo e marcar os estudos. O envio de editais em PDF é a próxima etapa.
+**Situação:** já é possível cadastrar concursos, cargos, datas e matérias à mão, acompanhar os prazos no painel e na linha do tempo, levar um prazo ao calendário e marcar os estudos. O envio de editais em PDF é a próxima etapa.
 
 ## Como rodar
 

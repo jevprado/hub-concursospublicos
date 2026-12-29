@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PaginaFormulario, Cartao } from "@/components/pagina";
+import { contarConcursos } from "@/features/concursos/consultas";
 import { FormularioConcurso } from "@/features/concursos/formularios";
-import { exigirUsuario } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Novo concurso" };
 
@@ -14,10 +14,10 @@ export default function PaginaNovoConcurso() {
 }
 
 async function Conteudo() {
-  await exigirUsuario();
+  const quantos = await contarConcursos();
   return (
     <Cartao>
-      <FormularioConcurso />
+      <FormularioConcurso sugestao={quantos} />
     </Cartao>
   );
 }

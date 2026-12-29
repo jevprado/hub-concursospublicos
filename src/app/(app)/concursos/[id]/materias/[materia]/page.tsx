@@ -32,9 +32,9 @@ async function Conteudo({ params }: Pick<Props, "params">) {
             <li key={t.id} className="border-t border-linha">
               <details>
                 <summary className="flex min-h-12 cursor-pointer gap-3 py-3">
-                  <span className="numero w-7 flex-none">{i + 1}</span>
+                  <span className="w-7 flex-none font-semibold tabular-nums">{i + 1}</span>
                   <span className="min-w-0 flex-1 break-words">{t.texto}</span>
-                  <span className="flex-none text-caneta underline">Editar</span>
+                  <span className="flex-none font-semibold text-caneta">Editar</span>
                 </summary>
                 <div className="flex flex-col gap-3 pb-5 pl-10">
                   <Formulario acao={salvarTopico.bind(null, t.id)} enviar="Salvar tópico">

@@ -19,7 +19,7 @@ export function ConfirmarExclusao({ acao, rotulo, pergunta, consequencia }: { ac
       <button type="button" onClick={() => janela.current?.showModal()} className={`${classeBotaoSecundario} self-start border-erro text-erro`}>
         {rotulo}
       </button>
-      <dialog ref={janela} aria-labelledby={idTitulo} className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-md p-7 text-tinta backdrop:bg-tinta/50">
+      <dialog ref={janela} aria-labelledby={idTitulo} className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-[20px] p-7 text-tinta backdrop:bg-tinta/50">
         <h2 id={idTitulo} className="text-xl font-bold">
           {pergunta}
         </h2>

@@ -27,14 +27,14 @@ isOneToOne: false
                   ]
                 },"concursos": {
                   Row: {
-                    "anotacoes": string | null,"arquivado_em": string | null,"banca": string | null,"criado_em": string,"descricao": string | null,"dono": string,"fuso": string,"id": string,"link": string | null,"numero_edital": string | null,"orgao": string,"situacao": string,"validade": string | null
+                    "anotacoes": string | null,"arquivado_em": string | null,"banca": string | null,"cor": string,"criado_em": string,"descricao": string | null,"dono": string,"fuso": string,"icone": string,"id": string,"link": string | null,"numero_edital": string | null,"orgao": string,"situacao": string,"validade": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "anotacoes"?: string | null,"arquivado_em"?: string | null,"banca"?: string | null,"criado_em"?: string,"descricao"?: string | null,"dono"?: string,"fuso"?: string,"id"?: string,"link"?: string | null,"numero_edital"?: string | null,"orgao": string,"situacao"?: string,"validade"?: string | null
+                    "anotacoes"?: string | null,"arquivado_em"?: string | null,"banca"?: string | null,"cor"?: string,"criado_em"?: string,"descricao"?: string | null,"dono"?: string,"fuso"?: string,"icone"?: string,"id"?: string,"link"?: string | null,"numero_edital"?: string | null,"orgao": string,"situacao"?: string,"validade"?: string | null
                   }
                   Update: {
-                    "anotacoes"?: string | null,"arquivado_em"?: string | null,"banca"?: string | null,"criado_em"?: string,"descricao"?: string | null,"dono"?: string,"fuso"?: string,"id"?: string,"link"?: string | null,"numero_edital"?: string | null,"orgao"?: string,"situacao"?: string,"validade"?: string | null
+                    "anotacoes"?: string | null,"arquivado_em"?: string | null,"banca"?: string | null,"cor"?: string,"criado_em"?: string,"descricao"?: string | null,"dono"?: string,"fuso"?: string,"icone"?: string,"id"?: string,"link"?: string | null,"numero_edital"?: string | null,"orgao"?: string,"situacao"?: string,"validade"?: string | null
                   }
                   Relationships: [
                     
@@ -87,14 +87,14 @@ isOneToOne: false
                   ]
                 },"eventos": {
                   Row: {
-                    "concurso_id": string,"criado_em": string,"data_fim": string | null,"data_inicio": string,"dono": string,"hora_abertura": string | null,"hora_encerramento": string | null,"id": string,"para_todos": boolean,"provavel": boolean,"publico": string | null,"tipo": string,"titulo": string
+                    "concurso_id": string,"criado_em": string,"data_fim": string | null,"data_inicio": string,"dias_uteis": boolean,"dono": string,"hora_abertura": string | null,"hora_encerramento": string | null,"id": string,"para_todos": boolean,"provavel": boolean,"publico": string | null,"tipo": string,"titulo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "concurso_id": string,"criado_em"?: string,"data_fim"?: string | null,"data_inicio": string,"dono"?: string,"hora_abertura"?: string | null,"hora_encerramento"?: string | null,"id"?: string,"para_todos"?: boolean,"provavel"?: boolean,"publico"?: string | null,"tipo": string,"titulo": string
+                    "concurso_id": string,"criado_em"?: string,"data_fim"?: string | null,"data_inicio": string,"dias_uteis"?: boolean,"dono"?: string,"hora_abertura"?: string | null,"hora_encerramento"?: string | null,"id"?: string,"para_todos"?: boolean,"provavel"?: boolean,"publico"?: string | null,"tipo": string,"titulo": string
                   }
                   Update: {
-                    "concurso_id"?: string,"criado_em"?: string,"data_fim"?: string | null,"data_inicio"?: string,"dono"?: string,"hora_abertura"?: string | null,"hora_encerramento"?: string | null,"id"?: string,"para_todos"?: boolean,"provavel"?: boolean,"publico"?: string | null,"tipo"?: string,"titulo"?: string
+                    "concurso_id"?: string,"criado_em"?: string,"data_fim"?: string | null,"data_inicio"?: string,"dias_uteis"?: boolean,"dono"?: string,"hora_abertura"?: string | null,"hora_encerramento"?: string | null,"id"?: string,"para_todos"?: boolean,"provavel"?: boolean,"publico"?: string | null,"tipo"?: string,"titulo"?: string
                   }
                   Relationships: [
                     {
