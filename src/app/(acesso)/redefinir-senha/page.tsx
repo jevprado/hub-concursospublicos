@@ -27,7 +27,7 @@ async function Conteudo({ searchParams }: Pick<PageProps<"/redefinir-senha">, "s
     return (
       <p>
         Este link está incompleto.{" "}
-        <Link href="/recuperar-senha" className="text-caneta underline">
+        <Link href="/recuperar-senha" className="font-semibold text-caneta underline">
           Peça um novo
         </Link>
         .

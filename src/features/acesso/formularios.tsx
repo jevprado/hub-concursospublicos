@@ -12,13 +12,13 @@ const inicial: EstadoFormulario = {};
 const limparAoSair = (formulario: HTMLFormElement | null) => () => formulario?.reset();
 
 const classeForm = "flex flex-col gap-5";
-const classeLink = "inline-flex min-h-11 items-center self-start text-caneta underline hover:text-tinta";
+const classeLink = "inline-flex min-h-11 items-center self-start font-semibold text-caneta underline-offset-4 hover:underline";
 
 function Aviso({ estado }: { estado: EstadoFormulario }) {
   return (
     <div aria-live="polite">
       {estado.erro && <p className="font-semibold text-erro">{estado.erro}</p>}
-      {estado.sucesso && <p className="rounded bg-destaque px-3.5 py-3">{estado.sucesso}</p>}
+      {estado.sucesso && <p className="rounded-xl bg-destaque px-3.5 py-3">{estado.sucesso}</p>}
     </div>
   );
 }

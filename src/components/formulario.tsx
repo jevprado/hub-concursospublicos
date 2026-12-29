@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, startTransition, use, useActionState, useId, type ComponentProps, type ReactNode } from "react";
@@ -9,11 +10,11 @@ export type AcaoEnvio = (anterior: EstadoEnvio, dados: FormData) => Promise<Esta
 
 const ErrosDosCampos = createContext<Record<string, string>>({});
 
-const classeCampo = "w-full rounded-md border border-apagado bg-white px-3.5 aria-invalid:border-2 aria-invalid:border-erro";
+const classeCampo = "w-full rounded-xl border border-contorno bg-white px-3.5 aria-invalid:border-2 aria-invalid:border-erro";
 export const classeBotao =
-  "inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-caneta bg-caneta px-5 font-semibold text-white hover:border-tinta hover:bg-tinta disabled:cursor-wait disabled:opacity-70";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-caneta bg-caneta px-4.5 text-[15px] font-semibold text-white hover:border-noite hover:bg-noite disabled:cursor-wait disabled:opacity-70";
 export const classeBotaoSecundario =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-tinta bg-white px-4 font-semibold hover:bg-fundo disabled:cursor-wait disabled:opacity-70";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-linha bg-white px-4.5 text-[15px] font-semibold text-caneta hover:border-caneta disabled:cursor-wait disabled:opacity-70";
 
 type Comum = { nome: string; rotulo: string; ajuda?: string; className?: string };
 
@@ -96,6 +97,42 @@ export function Botao(props: ComponentProps<"button">) {
   return <button className={classeBotao} {...props} />;
 }
 
+/** Lista de opções compacta, para filtros. O rótulo fica só para leitores de tela. */
+export function SelecaoCompacta({
+  rotulo,
+  icone,
+  opcoes,
+  className = "",
+  ...props
+}: { rotulo: string; icone?: ReactNode; opcoes: { valor: string; rotulo: string }[] } & ComponentProps<"select">) {
+  return (
+    <span className={`relative inline-flex min-w-0 items-center ${className}`}>
+      {icone && <span className="pointer-events-none absolute left-4 [&>svg]:size-[18px]">{icone}</span>}
+      <select
+        aria-label={rotulo}
+        className={`min-h-11 w-full cursor-pointer appearance-none truncate rounded-xl border border-linha bg-white pr-10 text-[15px] font-semibold hover:border-caneta ${icone ? "pl-11" : "pl-4"}`}
+        {...props}
+      >
+        {opcoes.map((o) => (
+          <option key={o.valor} value={o.valor}>
+            {o.rotulo}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-4 size-4" />
+    </span>
+  );
+}
+
+export function Busca({ rotulo, className = "", ...props }: { rotulo: string } & ComponentProps<"input">) {
+  return (
+    <span className={`relative flex min-w-0 items-center ${className}`}>
+      <Search className="pointer-events-none absolute left-3.5 size-[18px] text-apagado" />
+      <input type="search" aria-label={rotulo} placeholder={rotulo} className="min-h-11 w-full rounded-xl border border-linha bg-white pr-3 pl-10.5 text-[15px] hover:border-caneta" {...props} />
+    </span>
+  );
+}
+
 /** Formulário que mostra os erros junto dos campos e mantém o que foi digitado. */
 export function Formulario(props: PropsFormulario) {
   // O Next.js guarda as últimas telas ocultas, com os campos preenchidos. A chave muda
@@ -138,12 +175,12 @@ function FormularioInterno({ acao, enviar, enviarEOutro, cancelar, children }: P
             {enviando ? "Salvando…" : enviar}
           </button>
           {enviarEOutro && (
-            <button type="submit" name="outro" value="sim" disabled={enviando} className={`${classeBotaoSecundario} min-h-12`}>
+            <button type="submit" name="outro" value="sim" disabled={enviando} className={`${classeBotaoSecundario}`}>
               {enviarEOutro}
             </button>
           )}
           {cancelar && (
-            <Link href={cancelar} className="inline-flex min-h-12 items-center px-2 text-caneta underline hover:text-tinta">
+            <Link href={cancelar} className="inline-flex min-h-11 items-center px-2 font-semibold text-caneta underline-offset-4 hover:underline">
               Cancelar
             </Link>
           )}
