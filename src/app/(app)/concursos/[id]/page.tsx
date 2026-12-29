@@ -1,3 +1,4 @@
+import { ExternalLink, Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AreaTexto, Formulario, Selecao, classeBotaoSecundario } from "@/components/formulario";
@@ -5,8 +6,10 @@ import { ConfirmarExclusao } from "@/components/confirmar-exclusao";
 import { Cartao, LinkAcao, Pagina, Titulo } from "@/components/pagina";
 import { arquivarConcurso, excluirConcurso, mudarSituacao, salvarAnotacoes } from "@/features/concursos/acoes";
 import { buscarConcursoCompleto } from "@/features/concursos/consultas";
+import { IconeDoConcurso } from "@/features/concursos/identidade";
 import { SITUACOES, opcoes } from "@/features/concursos/opcoes";
-import { dinheiro, horario, periodo } from "@/lib/formato";
+import { detalhesDoPrazo } from "@/features/prazos/lista";
+import { dinheiro, periodoCurto } from "@/lib/formato";
 
 export const metadata: Metadata = { title: "Concurso" };
 
@@ -28,24 +31,32 @@ async function Conteudo({ params }: Pick<PageProps<"/concursos/[id]">, "params">
   return (
     <>
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <Titulo>{c.descricao ? `${c.orgao}, ${c.descricao}` : c.orgao}</Titulo>
-          {dados.length > 0 && <p className="mt-1 text-apagado">{dados.join(" · ")}</p>}
-          {c.arquivado_em && <p className="mt-2 inline-block rounded bg-destaque px-3 py-1 font-semibold">Arquivado: fora da lista de prazos</p>}
+        <div className="flex min-w-0 flex-1 basis-80 items-start gap-4">
+          <IconeDoConcurso cor={c.cor} icone={c.icone} className="size-13" />
+          <div className="min-w-0">
+          <Titulo>{c.orgao}</Titulo>
+          {c.descricao && <p className="mt-1 text-lg font-semibold">{c.descricao}</p>}
+          {dados.length > 0 && <p className="mt-1 text-apagado">{dados.join(" • ")}</p>}
+          {c.arquivado_em && <p className="mt-2 inline-block rounded bg-destaque px-3 py-1 font-semibold text-destaque-texto">Arquivado: fora da lista de prazos</p>}
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-5">
           {c.link && (
-            <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-caneta underline hover:text-tinta">
+            <a href={c.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-caneta underline-offset-4 hover:underline">
               Página oficial
+              <ExternalLink className="size-4" />
             </a>
           )}
-          <LinkAcao href={`${base}/editar`}>Editar</LinkAcao>
+          <LinkAcao href={`${base}/editar`}>
+            Editar
+            <Pencil className="size-4" />
+          </LinkAcao>
         </div>
       </div>
 
-      <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-7">
-          <Cartao titulo="Cargos" acao={<LinkAcao href={`${base}/cargos/novo`}>Adicionar cargo</LinkAcao>}>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Cartao titulo="Cargos" acao={<LinkAcao href={`${base}/cargos/novo`}><Plus className="size-4" />Adicionar cargo</LinkAcao>}>
             {c.cargos.length === 0 && <Nada>Inclua os cargos que interessam a você.</Nada>}
             {c.cargos.map((cargo) => (
               <div key={cargo.id} className="border-t border-linha pt-4">
@@ -76,23 +87,22 @@ async function Conteudo({ params }: Pick<PageProps<"/concursos/[id]">, "params">
             ))}
           </Cartao>
 
-          <Cartao titulo="Datas" acao={<LinkAcao href={`${base}/datas/nova`}>Adicionar data</LinkAcao>}>
+          <Cartao titulo="Datas" acao={<LinkAcao href={`${base}/datas/nova`}><Plus className="size-4" />Adicionar data</LinkAcao>}>
             {c.eventos.length === 0 && <Nada>Comece pelo pedido de isenção, pela inscrição, pelo pagamento e pela prova.</Nada>}
             <ul>
               {c.eventos.map((e) => {
                 const cargos = e.evento_cargos.map((v) => nomeCargo.get(v.cargo_id)).join(", ");
-                const detalhes = [
-                  horario(e),
-                  e.publico,
-                  !e.para_todos && (cargos || "sem cargo: não aparece em Prazos"),
-                  e.provavel && "data provável",
-                ].filter(Boolean);
+                const detalhes = [detalhesDoPrazo(e), !e.para_todos && (cargos || "Sem cargo: não aparece em Prazos")].filter(Boolean);
+                const quando = periodoCurto(e);
                 return (
                   <li key={e.id} className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-linha py-3">
-                    <span className="numero w-44 text-lg">{periodo(e)}</span>
+                    <span className="w-32 text-[15px] font-semibold">
+                      {quando.dias}
+                      <span className="ml-1.5 text-[13px] font-normal text-apagado sm:ml-0 sm:block">{quando.ano}</span>
+                    </span>
                     <span className="min-w-0 flex-1 basis-52">
                       <strong className="font-semibold">{e.titulo}</strong>
-                      {detalhes.length > 0 && <span className="block text-sm text-apagado">{detalhes.join(" · ")}</span>}
+                      {detalhes.length > 0 && <span className="block text-sm text-apagado">{detalhes.join(" • ")}</span>}
                     </span>
                     <LinkAcao href={`${base}/datas/${e.id}`}>
                       Editar<span className="sr-only"> {e.titulo}</span>
@@ -103,7 +113,7 @@ async function Conteudo({ params }: Pick<PageProps<"/concursos/[id]">, "params">
             </ul>
           </Cartao>
 
-          <Cartao titulo="Matérias" acao={<LinkAcao href={`${base}/materias/nova`}>Adicionar matéria</LinkAcao>}>
+          <Cartao titulo="Matérias" acao={<LinkAcao href={`${base}/materias/nova`}><Plus className="size-4" />Adicionar matéria</LinkAcao>}>
             {c.disciplinas.length === 0 && <Nada>Você pode colar o conteúdo programático direto do edital.</Nada>}
             <ul>
               {c.disciplinas.map((d) => {
@@ -112,7 +122,7 @@ async function Conteudo({ params }: Pick<PageProps<"/concursos/[id]">, "params">
                   <li key={d.id} className="flex flex-wrap items-center justify-between gap-x-5 border-t border-linha py-1.5">
                     <LinkAcao href={`${base}/materias/${d.id}`}>{d.nome}</LinkAcao>
                     <span className="text-sm text-apagado">
-                      {d.grupo && `${d.grupo} · `}
+                      {d.grupo && `${d.grupo} • `}
                       {total === 1 ? "1 tópico" : `${total} tópicos`}
                     </span>
                   </li>
@@ -122,7 +132,7 @@ async function Conteudo({ params }: Pick<PageProps<"/concursos/[id]">, "params">
           </Cartao>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-7">
+        <div className="flex min-w-0 flex-col gap-6">
           <Cartao>
             <Formulario acao={mudarSituacao.bind(null, id)} enviar="Atualizar situação">
               <Selecao nome="situacao" rotulo="Situação" opcoes={opcoes(SITUACOES)} defaultValue={c.situacao} />

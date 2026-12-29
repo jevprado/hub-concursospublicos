@@ -20,7 +20,7 @@ async function Conteudo({ params, searchParams }: Props) {
   return (
     <Cartao>
       <p className="text-apagado">{concurso.orgao}</p>
-      {salva && <p className="rounded bg-destaque px-3.5 py-3 font-semibold">Data salva. Preencha a próxima.</p>}
+      {salva && <p className="rounded-xl bg-destaque px-3.5 py-3 font-semibold text-destaque-texto">Data salva. Preencha a próxima.</p>}
       {/* A chave muda a cada data salva, para o formulário voltar vazio. */}
       <FormularioData key={String(salva)} concurso={id} cargos={cargos} />
     </Cartao>
