@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Visual aprovado no protótipo: caneta azul, marca-texto e folha de respostas. */
+@theme {
+  --color-tinta: #14213d;
+  --color-caneta: #1d3fa8;
+  --color-apagado: #4f5b75;
+  --color-linha: #cdd5e3;
+  --color-fundo: #eef1f6;
+  --color-destaque: #ffe45c;
+  --color-erro: #a3201d;
+}
+
+@layer base {
+  body {
+    background: var(--color-fundo);
+    color: var(--color-tinta);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 2px;
+  }
+}
+
+/* Números e datas em destaque usam a largura estreita da Archivo. */
+@utility numero {
+  font-stretch: 75%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility cartao {
+  background: white;
+  border: 1px solid var(--color-linha);
+  border-radius: 6px;
+}
