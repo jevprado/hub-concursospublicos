@@ -67,3 +67,42 @@ export function distancia({ data_inicio, data_fim }: Pick<Periodo, "data_inicio"
   if (ate > 0) return { passou: false, dias: ate, texto: `Abre ${emDias(ate)}` };
   return { passou: false, dias: fim, texto: `Termina ${emDias(fim)}` };
 }
+
+export const maiuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
+
+const emUtc = (iso: string, opcoes: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("pt-BR", { ...opcoes, timeZone: "UTC" });
+const mesCurto = (iso: string) => emUtc(iso, { month: "short" }).replace(".", "");
+const mesLongo = (iso: string) => emUtc(iso, { month: "long" });
+
+/** Para listas: `{ dias: "23 a 30 dez", ano: "2026" }`. */
+export function periodoCurto({ data_inicio, data_fim }: Pick<Periodo, "data_inicio" | "data_fim">) {
+  const i = partes(data_inicio);
+  if (!data_fim) return { dias: `${i.dia} ${mesCurto(data_inicio)}`, ano: i.ano };
+  const f = partes(data_fim);
+  const mesmoMes = i.ano === f.ano && i.mes === f.mes;
+  return {
+    dias: `${i.dia}${mesmoMes ? "" : ` ${mesCurto(data_inicio)}`} a ${f.dia} ${mesCurto(data_fim)}`,
+    ano: i.ano === f.ano ? i.ano : `${i.ano} a ${f.ano}`,
+  };
+}
+
+/** "07 a 08 de janeiro de 2027", "26 de janeiro a 08 de março de 2027". */
+export function periodoExtenso({ data_inicio, data_fim }: Pick<Periodo, "data_inicio" | "data_fim">) {
+  const i = partes(data_inicio);
+  if (!data_fim) return `${i.dia} de ${mesLongo(data_inicio)} de ${i.ano}`;
+  const f = partes(data_fim);
+  const fim = `${f.dia} de ${mesLongo(data_fim)} de ${f.ano}`;
+  if (i.ano !== f.ano) return `${i.dia} de ${mesLongo(data_inicio)} de ${i.ano} a ${fim}`;
+  if (i.mes !== f.mes) return `${i.dia} de ${mesLongo(data_inicio)} a ${fim}`;
+  return `${i.dia} a ${fim}`;
+}
+
+/** "Terça-feira, 29 de dezembro de 2026". */
+export const diaPorExtenso = (iso: string) => maiuscula(emUtc(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+/** "Janeiro de 2027". */
+export const mesPorExtenso = (iso: string) => maiuscula(emUtc(iso, { month: "long", year: "numeric" }));
+/** "Dez 2026". */
+export const mesEAno = (iso: string) => `${maiuscula(mesCurto(iso))} ${iso.slice(0, 4)}`;
+
+/** Primeiro dia do mês que vem `meses` depois do mês de `iso`. */
+export const inicioDoMes = (iso: string, meses = 0) => new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1 + meses, 1)).toISOString().slice(0, 10);
